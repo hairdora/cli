@@ -32,14 +32,22 @@ Add `--json` for a machine-readable result.
 
 ## Log in
 
-Two ways, both stored in `~/.hairdora/`:
+Three ways, all stored in `~/.hairdora/`:
 
 ```bash
 hairdora login               # asks which method to use
 hairdora login --browser     # opens app.hairdora.com to authorize
+hairdora login --device      # approve from a phone or another computer
 hairdora login --with-key    # masked prompt for an API key secret
 hairdora logout              # clears the session and any stored key
 ```
+
+`hairdora login --device` is for a terminal whose browser you cannot use: a
+remote desktop without copy and paste, an SSH session, a server. It prints a
+link, a QR code and a one-time code: open the link on your phone or on any
+computer where you are signed in to HairDora, check that the code matches and
+approve. The terminal then stores a session of its own, as `--browser` does. The
+code works once and expires after ten minutes.
 
 API keys are created by an organization administrator in the HairDora
 dashboard, in the salon's API keys section; the secret is shown once, at
@@ -155,10 +163,10 @@ hairdora clients list --json | jq '.[] | {id: ._id, name, email}'
 
 ## Configuration
 
-| Variable           | Purpose                                                     |
-| ------------------ | ----------------------------------------------------------- |
-| `HAIRDORA_API_KEY` | API key secret used when no session is stored               |
-| `HAIRDORA_API_URL` | Override the API endpoint (defaults to the production API)  |
+| Variable           | Purpose                                                    |
+| ------------------ | ---------------------------------------------------------- |
+| `HAIRDORA_API_KEY` | API key secret used when no session is stored              |
+| `HAIRDORA_API_URL` | Override the API endpoint (defaults to the production API) |
 
 ## Usage with AI agents
 

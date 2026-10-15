@@ -1,12 +1,10 @@
 /* Copyright 2025 HairDora LLC */
-const commander = require('commander')
-const {
-  printJson,
-  withJson,
-  fail,
-} = require('@monorepool/agentfirst/output.js')
-const api = require('./request.js')
-const { dim, bold, cyan } = require('./formatOutput.js')
+
+import { fail, printJson, withJson } from '@monorepool/agentfirst/output.js'
+import * as commander from 'commander'
+
+import { bold, cyan, dim } from './formatOutput.js'
+import api from './request.js'
 
 // Salons are read-only through the public API by design: a salon is the
 // per-tenant container created at signup, so hairdora/api/handlers/scopes.js
@@ -99,4 +97,4 @@ function salonsCommand() {
   return command
 }
 
-module.exports = salonsCommand
+export default salonsCommand

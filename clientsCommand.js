@@ -1,15 +1,13 @@
 /* Copyright 2025 HairDora LLC */
-const commander = require('commander')
-const {
-  printJson,
-  withJson,
-  fail,
-} = require('@monorepool/agentfirst/output.js')
-const buildQuery = require('./buildQuery.js')
-const parseBody = require('./parseBody.js')
-const api = require('./request.js')
-const resolveSalonId = require('./resolveSalonId.js')
-const { dim, bold, cyan } = require('./formatOutput.js')
+
+import { fail, printJson, withJson } from '@monorepool/agentfirst/output.js'
+import * as commander from 'commander'
+
+import buildQuery from './buildQuery.js'
+import { bold, cyan, dim } from './formatOutput.js'
+import parseBody from './parseBody.js'
+import api from './request.js'
+import resolveSalonId from './resolveSalonId.js'
 
 function clientsCommand() {
   const command = new commander.Command('clients')
@@ -223,4 +221,4 @@ function clientsCommand() {
   return command
 }
 
-module.exports = clientsCommand
+export default clientsCommand
