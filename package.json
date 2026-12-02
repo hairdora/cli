@@ -1,10 +1,13 @@
 {
   "name": "hairdora",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": false,
   "description": "HairDora CLI — manage the salons, clients, services and appointments of your hair salon from the terminal",
   "license": "Apache-2.0",
-  "repository": "github:hairdora/cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hairdora/cli.git"
+  },
   "homepage": "https://www.hairdora.com/",
   "author": "HairDora",
   "type": "module",
@@ -14,7 +17,7 @@
   },
   "main": "./dist/index.js",
   "bin": {
-    "hairdora": "./bin/hairdora.js"
+    "hairdora": "bin/hairdora.js"
   },
   "engines": {
     "node": ">=18.0.0"
